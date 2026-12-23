@@ -1,0 +1,11 @@
+# Build outputs
+dist/
+*.zip
+
+# Dependencies (only used when testing the smoke script with a local install)
+node_modules/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini

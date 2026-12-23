@@ -1,0 +1,11 @@
+{
+  "plugin.name": "CSS / SCSS / LESS Hints",
+  "plugin.description": "Completion, hover docs, diagnostics, symbols, navigation, rename and snippets for CSS, SCSS and LESS files, powered by vscode-css-language-server.",
+  "windowsServer.title": "Windows language server entry",
+  "windowsServer.description": "Default uses the npm .cmd entry (vscode-css-language-server.cmd). Choose Windows (.exe) only when a standalone vscode-css-language-server.exe is on PATH; no npm install is needed then.",
+  "windowsServer.option.cmd": "npm (.cmd)",
+  "windowsServer.option.exe": "Windows (.exe)",
+  "server.missing": "vscode-css-language-server was not found on PATH or in the project's node_modules/.bin. Install Node.js and npm, then click Install to install vscode-langservers-extracted@4.10.0 globally, or put the program on PATH.",
+  "install.title": "Install CSS language server",
+  "install.confirm": "Run npm install --global --ignore-scripts --no-audit --no-fund vscode-langservers-extracted@4.10.0? This installs vscode-css-language-server and may replace an existing global copy of the package."
+}

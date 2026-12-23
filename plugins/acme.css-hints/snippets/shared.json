@@ -1,0 +1,230 @@
+{
+  "Flex container": {
+    "prefix": ["df"],
+    "body": [
+      "display: flex;",
+      "$0"
+    ],
+    "description": "Display a flex container"
+  },
+  "Flex centered container": {
+    "prefix": ["dfc"],
+    "body": [
+      "display: flex;",
+      "justify-content: center;",
+      "align-items: center;",
+      "$0"
+    ],
+    "description": "Display a flex container centered on both axes"
+  },
+  "Flex column container": {
+    "prefix": ["dfcol"],
+    "body": [
+      "display: flex;",
+      "flex-direction: column;",
+      "$0"
+    ],
+    "description": "Display a vertical flex container"
+  },
+  "Grid container": {
+    "prefix": ["dg"],
+    "body": [
+      "display: grid;",
+      "grid-template-columns: repeat(${1:3}, ${2:1fr});",
+      "gap: ${3:16px};",
+      "$0"
+    ],
+    "description": "Display a grid container with equal columns"
+  },
+  "Grid centered container": {
+    "prefix": ["dgc"],
+    "body": [
+      "display: grid;",
+      "place-items: center;",
+      "$0"
+    ],
+    "description": "Display a grid container centered on both axes"
+  },
+  "Absolute fill": {
+    "prefix": ["abs0"],
+    "body": [
+      "position: absolute;",
+      "inset: 0;",
+      "$0"
+    ],
+    "description": "Stretch an absolutely positioned box to all edges"
+  },
+  "Absolute centered": {
+    "prefix": ["abscenter"],
+    "body": [
+      "position: absolute;",
+      "top: 50%;",
+      "left: 50%;",
+      "transform: translate(-50%, -50%);",
+      "$0"
+    ],
+    "description": "Center an absolutely positioned box"
+  },
+  "Ellipsis": {
+    "prefix": ["ell", "ellipsis"],
+    "body": [
+      "overflow: hidden;",
+      "text-overflow: ellipsis;",
+      "white-space: nowrap;",
+      "$0"
+    ],
+    "description": "Truncate single-line text with an ellipsis"
+  },
+  "Line clamp": {
+    "prefix": ["ell2"],
+    "body": [
+      "display: -webkit-box;",
+      "-webkit-box-orient: vertical;",
+      "-webkit-line-clamp: ${1:2};",
+      "overflow: hidden;",
+      "$0"
+    ],
+    "description": "Clamp multi-line text to a number of lines"
+  },
+  "Media query min-width": {
+    "prefix": ["media", "mq"],
+    "body": [
+      "@media (min-width: ${1:768px}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Media query from a minimum viewport width"
+  },
+  "Media query max-width": {
+    "prefix": ["mediamax"],
+    "body": [
+      "@media (max-width: ${1:767px}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Media query up to a maximum viewport width"
+  },
+  "Keyframes": {
+    "prefix": ["kf"],
+    "body": [
+      "@keyframes ${1:fade} {",
+      "\tfrom {",
+      "\t\topacity: 0;",
+      "\t\t$0",
+      "\t}",
+      "\tto {",
+      "\t\topacity: 1;",
+      "\t}",
+      "}"
+    ],
+    "description": "Define a fade-in keyframes animation"
+  },
+  "Transition": {
+    "prefix": ["trans"],
+    "body": [
+      "transition: ${1:all} ${2:0.2s} ${3:ease};",
+      "$0"
+    ],
+    "description": "Animate a property transition"
+  },
+  "Box shadow": {
+    "prefix": ["shadow"],
+    "body": [
+      "box-shadow: 0 ${1:2px} ${2:8px} rgba(0, 0, 0, ${3:0.15});",
+      "$0"
+    ],
+    "description": "Add a soft drop shadow"
+  },
+  "Linear gradient": {
+    "prefix": ["gradient"],
+    "body": [
+      "background: linear-gradient(${1:135deg}, ${2:#000000} 0%, ${3:#ffffff} 100%);",
+      "$0"
+    ],
+    "description": "Set a linear gradient background"
+  },
+  "Clearfix": {
+    "prefix": ["clearfix"],
+    "body": [
+      "&::after {",
+      "\tcontent: \"\";",
+      "\tdisplay: table;",
+      "\tclear: both;",
+      "}",
+      "$0"
+    ],
+    "description": "Clear floats with a pseudo-element"
+  },
+  "Visually hidden": {
+    "prefix": ["sr-only"],
+    "body": [
+      "position: absolute;",
+      "width: 1px;",
+      "height: 1px;",
+      "padding: 0;",
+      "margin: -1px;",
+      "overflow: hidden;",
+      "clip: rect(0, 0, 0, 0);",
+      "white-space: nowrap;",
+      "border: 0;",
+      "$0"
+    ],
+    "description": "Hide content visually while keeping it for screen readers"
+  },
+  "Font face": {
+    "prefix": ["fontface"],
+    "body": [
+      "@font-face {",
+      "\tfont-family: \"${1:MyFont}\";",
+      "\tsrc: url(\"${2:./fonts/my-font.woff2}\") format(\"woff2\");",
+      "\tfont-weight: ${3:400};",
+      "\tfont-style: normal;",
+      "\tfont-display: swap;",
+      "}",
+      "$0"
+    ],
+    "description": "Declare a custom web font"
+  },
+  "Supports block": {
+    "prefix": ["supports"],
+    "body": [
+      "@supports (${1:property}: ${2:value}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Apply styles only when a declaration is supported"
+  },
+  "Container query": {
+    "prefix": ["container"],
+    "body": [
+      "@container (min-width: ${1:400px}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Apply styles based on the container width"
+  },
+  "Layer block": {
+    "prefix": ["layer"],
+    "body": [
+      "@layer ${1:base} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Declare a cascade layer block"
+  },
+  "CSS variable value": {
+    "prefix": ["var"],
+    "body": [
+      "var(--${1:name}${2:, ${3:fallback}})$0"
+    ],
+    "description": "Reference a CSS custom property with a fallback"
+  },
+  "Aspect ratio": {
+    "prefix": ["aspect"],
+    "body": [
+      "aspect-ratio: ${1:16} / ${2:9};",
+      "$0"
+    ],
+    "description": "Set a preferred aspect ratio"
+  }
+}

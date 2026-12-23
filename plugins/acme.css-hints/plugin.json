@@ -1,0 +1,162 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "declarative",
+  "id": "acme.css-hints",
+  "name": "%plugin.name%",
+  "description": "%plugin.description%",
+  "version": "1.0.0",
+  "winc": ">=0.3.798",
+  "license": "MIT",
+  "permissions": [
+    { "kind": "process", "command": "vscode-css-language-server" },
+    { "kind": "process", "command": "vscode-css-language-server.cmd" },
+    {
+      "kind": "process",
+      "command": "npm",
+      "args": [
+        "install",
+        "--global",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "vscode-langservers-extracted@4.10.0"
+      ]
+    },
+    {
+      "kind": "process",
+      "command": "npm.cmd",
+      "args": [
+        "install",
+        "--global",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "vscode-langservers-extracted@4.10.0"
+      ]
+    }
+  ],
+  "requires": [
+    {
+      "program": "${setting:windowsServer}",
+      "fallback": {
+        "windows": "vscode-css-language-server.cmd",
+        "default": "vscode-css-language-server"
+      },
+      "install": "install-server",
+      "message": "%server.missing%",
+      "url": "https://github.com/hrsh7th/vscode-langservers-extracted"
+    }
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "install-server",
+        "title": "%install.title%",
+        "command": { "windows": "npm.cmd", "default": "npm" },
+        "args": [
+          "install",
+          "--global",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "vscode-langservers-extracted@4.10.0"
+        ],
+        "shell": false,
+        "in": "background",
+        "cwd": "${plugin:dir}",
+        "confirm": "%install.confirm%",
+        "when": { "remote": false, "settings": { "windowsServer": "" } }
+      }
+    ],
+    "settings": [
+      {
+        "key": "windowsServer",
+        "type": "choice",
+        "title": "%windowsServer.title%",
+        "description": "%windowsServer.description%",
+        "options": ["", "vscode-css-language-server"],
+        "optionLabels": ["%windowsServer.option.cmd%", "%windowsServer.option.exe%"],
+        "default": ""
+      }
+    ],
+    "languageServers": [
+      {
+        "language": "css",
+        "command": "vscode-css-language-server.cmd",
+        "args": ["--stdio"],
+        "platforms": ["windows"],
+        "localBin": ["node_modules/.bin"],
+        "when": { "settings": { "windowsServer": "" } }
+      },
+      {
+        "language": "scss",
+        "command": "vscode-css-language-server.cmd",
+        "args": ["--stdio"],
+        "platforms": ["windows"],
+        "localBin": ["node_modules/.bin"],
+        "when": { "settings": { "windowsServer": "" } }
+      },
+      {
+        "language": "less",
+        "command": "vscode-css-language-server.cmd",
+        "args": ["--stdio"],
+        "platforms": ["windows"],
+        "localBin": ["node_modules/.bin"],
+        "when": { "settings": { "windowsServer": "" } }
+      },
+      {
+        "language": "css",
+        "command": "vscode-css-language-server.exe",
+        "args": ["--stdio"],
+        "platforms": ["windows"],
+        "localBin": ["node_modules/.bin"],
+        "when": { "settings": { "windowsServer": "vscode-css-language-server" } }
+      },
+      {
+        "language": "scss",
+        "command": "vscode-css-language-server.exe",
+        "args": ["--stdio"],
+        "platforms": ["windows"],
+        "localBin": ["node_modules/.bin"],
+        "when": { "settings": { "windowsServer": "vscode-css-language-server" } }
+      },
+      {
+        "language": "less",
+        "command": "vscode-css-language-server.exe",
+        "args": ["--stdio"],
+        "platforms": ["windows"],
+        "localBin": ["node_modules/.bin"],
+        "when": { "settings": { "windowsServer": "vscode-css-language-server" } }
+      },
+      {
+        "language": "css",
+        "command": "vscode-css-language-server",
+        "args": ["--stdio"],
+        "platforms": ["linux", "macos"],
+        "localBin": ["node_modules/.bin"]
+      },
+      {
+        "language": "scss",
+        "command": "vscode-css-language-server",
+        "args": ["--stdio"],
+        "platforms": ["linux", "macos"],
+        "localBin": ["node_modules/.bin"]
+      },
+      {
+        "language": "less",
+        "command": "vscode-css-language-server",
+        "args": ["--stdio"],
+        "platforms": ["linux", "macos"],
+        "localBin": ["node_modules/.bin"]
+      }
+    ],
+    "snippets": [
+      { "language": "css", "path": "snippets/shared.json" },
+      { "language": "scss", "path": "snippets/shared.json" },
+      { "language": "less", "path": "snippets/shared.json" },
+      { "language": "scss", "path": "snippets/scss.json" },
+      { "language": "less", "path": "snippets/less.json" }
+    ]
+  }
+}

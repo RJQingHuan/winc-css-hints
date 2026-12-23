@@ -1,0 +1,11 @@
+{
+  "plugin.name": "CSS / SCSS / LESS 提示",
+  "plugin.description": "为 CSS、SCSS 与 LESS 文件提供补全、悬停文档、诊断、符号、导航、重命名与常用代码片段，由 vscode-css-language-server 驱动。",
+  "windowsServer.title": "Windows 语言服务器入口",
+  "windowsServer.description": "默认使用 npm 的 .cmd 入口（vscode-css-language-server.cmd）。仅当 PATH 中已有独立的 vscode-css-language-server.exe 时选择 Windows (.exe)，此时无需 npm 安装。",
+  "windowsServer.option.cmd": "npm（.cmd）",
+  "windowsServer.option.exe": "Windows（.exe）",
+  "server.missing": "未在 PATH 或项目的 node_modules/.bin 中找到 vscode-css-language-server。请先安装 Node.js 与 npm，然后点击「安装」全局安装 vscode-langservers-extracted@4.10.0，或将程序加入 PATH。",
+  "install.title": "安装 CSS 语言服务器",
+  "install.confirm": "将运行 npm install --global --ignore-scripts --no-audit --no-fund vscode-langservers-extracted@4.10.0。该操作会安装 vscode-css-language-server，并可能替换已有的全局同名包。是否继续？"
+}
